@@ -173,7 +173,7 @@ Declared in `pyproject.toml` — treat it as the source of truth for versions.
 
 ## Git Flow
 
-`feature/*` | `bugfix/*` | `hotfix/*` → `develop` → `release/*` → `main` + CalVer tag. PRs target `develop`; never push directly to `develop` or `main`.
+`feature/*` | `bugfix/*` | `hotfix/*` → `develop` → `release/*` → `main` + `v<__version__>` tag (tag push publishes to PyPI). PRs target `develop`; never push directly to `develop` or `main`.
 
 ## Usage
 
