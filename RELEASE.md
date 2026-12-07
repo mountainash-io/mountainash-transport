@@ -73,7 +73,7 @@ the release tag is `v` plus exactly that string. CalVer and rc/beta build suffix
 
 To publish to PyPI, tag a commit that is on `main` and push the tag:
 ```sh
-git tag -a vX.Y.Z <main-sha> -m vX.Y.Z && git push origin vX.Y.Z
+../mountainash-central/05.devops/releases/shared/release.sh mountainash-transport   # checks, tags v<__version__> on main, follows the run, confirms PyPI
 ```
 then approve the `pypi` deployment. Before building, `build-and-verify` fails unless
 the tag equals `v` + `__version__`, the version is canonical PEP 440, and the tagged
