@@ -31,13 +31,12 @@ wheels are deliberately allowed only inside the rehearsal environments.
 ## Public-only readiness rehearsal
 
 Dispatch `build-and-release-package.yml` with `verify_public=true`
-and `publish=false` to test public-only resolution without any
+to test public-only resolution without any
 release or PyPI publication. It may run on an allowed feature or
 development branch:
 ```sh
 gh workflow run build-and-release-package.yml --repo mountainash-io/mountainash-transport \
-  --ref develop -f verify_public=true -f publish=false \
-  -f release_type=production -f fallback_branch=develop
+  --ref develop -f verify_public=true -f fallback_branch=develop
 ```
 
 The `verify-public` job downloads the exact rehearsal wheel/sdist and `release.json`
@@ -64,18 +63,24 @@ installation has succeeded.
 | Open or updated PR | No; build and verify only |
 | Merged PR | No |
 | Manual, default inputs | No; development rehearsal only |
-| Manual, `verify_public=true`, `publish=false` | No; public-only readiness rehearsal |
-| Manual on `main`, `publish=true` | Yes, after public-only verification and approval |
+| Manual, `verify_public=true` | No; public-only readiness rehearsal |
+| Push of tag `v<__version__>` on a commit on `main` | Yes, after tag validation, public-only verification and approval |
 
 Merging a PR performs no release action: no tag, no GitHub release, and no push to any
-wheels repository. Manual runs select `release_type` (`production`, `rc`, or `beta`);
-PyPI publication requires `production` on `main`. Suffixes change only the build checkout,
-never source commits.
+wheels repository. Manual dispatch and pull requests never upload to PyPI. Versions are
+the PEP 440 string in `src/mountainash_transport/__version__.py` (for example `0.1.0`);
+the release tag is `v` plus exactly that string. CalVer and rc/beta build suffixes are retired.
 
-To publish to PyPI, dispatch on `main` with
-`publish=true` and `release_type=production`. Publication requires both a
-successful `verify-public` job and the protected-environment preflight. The
-publisher then downloads exact same-run artifact IDs and verifies hashes without
+To publish to PyPI, tag a commit that is on `main` and push the tag:
+```sh
+../mountainash-central/05.devops/releases/shared/release.sh mountainash-transport   # checks, tags v<__version__> on main, follows the run, confirms PyPI
+```
+then approve the `pypi` deployment. Before building, `build-and-verify` fails unless
+the tag equals `v` + `__version__`, the version is canonical PEP 440, and the tagged
+commit is an ancestor of `origin/main`. Publication then requires a successful
+`verify-public` job and the protected-environment preflight, which requires reviewers
+and exactly one deployment policy, the `v*` tag pattern (no branch policies). The
+publisher downloads exact same-run artifact IDs and verifies hashes without
 rebuilding.
 
 ## Credentials and PyPI protection
@@ -85,7 +90,7 @@ rebuilding.
 - Establish PyPI ownership or a pending publisher for `mountainash-transport`.
   Pending publishers do not reserve names.
 - Configure the `pypi` GitHub environment with human reviewers and exactly one
-  custom deployment policy allowing the `main` branch.
+  deployment rule: the tag pattern `v*` (no branch rules).
 - Configure PyPI Trusted Publishing for this repository, workflow filename
   `build-and-release-package.yml`, and environment `pypi`. The preflight fails
   closed if protection is missing or cannot be verified.
