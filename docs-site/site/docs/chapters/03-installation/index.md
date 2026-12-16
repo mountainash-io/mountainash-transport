@@ -63,7 +63,13 @@ The base install is a tested contract. `tests/test_slim_install.py` runs local o
 
 Every backend extra includes `[http]`, because storage profiles and credentials come from `mountainash-settings` and `mountainash-auth-client` (see [The Mountainash packages](../02-mountainash-ecosystem/index.md#the-mountainash-packages)). `[encryption]` is the exception: GPG works on local files without `[http]`. The `[gcs]` and `[azure]` extras exist for the GCS and Azure storage profiles, but opening a facade for `gs://` or `azure://` paths still raises `BackendNotImplementedError` (see [Specs, the registry and settings-only providers](../05-storage-profiles/index.md#specs-the-registry-and-settings-only-providers)).
 
-The distribution name is `mountainash-transport` and the import name is `mountainash_transport`. Version 0.1.0 is a development baseline, and until the sibling packages are published, they are installed from development checkouts placed side by side. With `uv` and checkouts in one parent directory:
+The distribution name is `mountainash-transport` and the import name is `mountainash_transport`. Install it from PyPI, adding the extras you need:
+
+```bash
+python -m pip install "mountainash-transport[s3,sftp]"
+```
+
+To work on the package itself, install development checkouts of the sibling packages placed side by side. With `uv` and checkouts in one parent directory:
 
 ```bash
 uv pip install ./mountainash-settings ./mountainash-auth-client "./mountainash-transport[s3,sftp]"

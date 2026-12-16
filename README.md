@@ -51,8 +51,13 @@ Requires **Python 3.12+**. The base install has no runtime dependency beyond
 and storage profiles need `[http]` (included by every backend extra); without it
 they raise `MissingExtraError` naming the extra.
 
-This README describes the **0.1.0 development baseline**. Until the sibling
-packages are published, install development checkouts side by side:
+Install from PyPI:
+
+```bash
+python -m pip install "mountainash-transport[s3]"
+```
+
+To work on the package itself, install from a checkout:
 
 ```bash
 git clone --branch develop https://github.com/mountainash-io/mountainash-transport.git
