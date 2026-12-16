@@ -76,8 +76,8 @@ Every third-party package that `pyproject.toml` declares, with its PyPI page. [B
 | Extra | Package | Version constraint |
 |---|---|---|
 | base | [typing-extensions](https://pypi.org/project/typing-extensions/) | `>=4.0` |
-| `[http]` | `mountainash-settings` (not on PyPI) | `>=0.1.0,<0.2` |
-| `[http]` | `mountainash-auth-client` (not on PyPI) | `>=0.1.0,<0.2` |
+| `[http]` | [mountainash-settings](https://pypi.org/project/mountainash-settings/) | `>=0.1.0,<0.2` |
+| `[http]` | [mountainash-auth-client](https://pypi.org/project/mountainash-auth-client/) | `>=0.1.0,<0.2` |
 | `[http]` | [pydantic](https://pypi.org/project/pydantic/) | `>=2.10,<3` |
 | `[http]` | [universal-pathlib](https://pypi.org/project/universal-pathlib/) | `==0.2.2` |
 | `[http]` | [httpx](https://pypi.org/project/httpx/) | `>=0.27` |
