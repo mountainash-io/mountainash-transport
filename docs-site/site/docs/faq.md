@@ -39,7 +39,7 @@ Every backend extra includes `[http]`. `[encryption]` does not, because GPG work
 
 ### How do I install it next to the other Mountainash packages?
 
-Version 0.1.0 is a development baseline. Until the sibling packages are published, install them from development checkouts placed side by side. With `uv`, from the parent directory of the checkouts:
+Install each package from PyPI, for example `python -m pip install "mountainash-transport[s3,sftp]"`; the sibling packages it needs are installed with it. To work on the packages together, install development checkouts placed side by side. With `uv`, from the parent directory of the checkouts:
 
 ```bash
 uv pip install ./mountainash-settings ./mountainash-auth-client "./mountainash-transport[s3,sftp]"
