@@ -36,30 +36,17 @@ flowchart TD
 
 The arrows point one way. Transport never imports `mountainash-files` or `mountainash`, and auth-client and settings never import transport. A package can therefore use transport without any format library, and transport can be installed without the packages above it.
 
-The two lower packages are optional for transport itself. The base install depends only on `typing-extensions` and handles local files. Everything that involves remote endpoints, storage profiles or credentials needs the `[http]` extra, which brings in settings and auth-client (see [Base install and extras](../03-installation/index.md#base-install-and-extras)). The installed package metadata shows this directly:
+The two lower packages are optional for transport itself. The base install depends only on `typing-extensions` and handles local files. Everything that involves remote endpoints, storage profiles or credentials needs the `[http]` extra, which brings in settings and auth-client (see [Base install and extras](../03-installation/index.md#base-install-and-extras)).
 
-```python
-from importlib.metadata import requires
-
-for requirement in requires("mountainash-transport"):
-    unconditional = ";" not in requirement
-    sibling_in_http = requirement.startswith("mountainash") and "extra == 'http'" in requirement
-    if unconditional or sibling_in_http:
-        print("transport  ->", requirement)
-
-for requirement in requires("mountainash-auth-client"):
-    if requirement.startswith("mountainash"):
-        print("auth-client ->", requirement)
-```
-
-Output:
+The source declarations for internal dependencies have a minimum version but no upper cap:
 
 ```text
-transport  -> typing-extensions>=4.0
-transport  -> mountainash-auth-client<0.2,>=0.1.0; extra == 'http'
-transport  -> mountainash-settings<0.2,>=0.1.0; extra == 'http'
-auth-client -> mountainash-settings<0.2,>=0.1.0
+transport[http] -> mountainash-auth-client>=0.1.0
+transport[http] -> mountainash-settings>=0.1.0
+auth-client -> mountainash-settings>=0.1.0
 ```
+
+These declarations take effect in each package's next release; the already-published 0.1.0 distributions retain their original upper bounds in their metadata.
 
 The packages above transport mirror its extras. `mountainash-files` declares `http`, `s3`, `gcs`, `azure`, `sftp` and `encryption` extras that each pull in the matching `mountainash-transport[...]` extra. `mountainash` declares an `http` extra that pulls in `mountainash-transport[http]`, while its `s3`, `gcs`, `azure` and `sftp` extras go through `mountainash-files`. Installing `mountainash-files[s3]` therefore installs transport with its S3 backend. The `gcs` and `azure` extras install SDKs, but transport has no backend for those providers yet.
 
