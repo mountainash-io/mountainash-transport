@@ -8,7 +8,7 @@ from packaging.specifiers import SpecifierSet
 from packaging.utils import canonicalize_name
 
 STACK_NAMES = {"mountainash-settings", "mountainash-auth-client", "pydantic", "universal-pathlib", "httpx", "fsspec"}
-SIBLING_BOUNDS = {"mountainash-settings": ">=0.1.0,<0.2", "mountainash-auth-client": ">=0.1.0,<0.2"}
+SIBLING_BOUNDS = {"mountainash-settings": ">=0.1.0", "mountainash-auth-client": ">=0.1.0"}
 
 
 def _requirements():
@@ -21,7 +21,7 @@ def test_base_install_requires_only_typing_extensions():
 
 
 @pytest.mark.parametrize("extra", ["http", "s3", "gcs", "azure", "sftp", "oauth1", "all"])
-def test_every_remote_extra_resolves_the_http_stack_with_unchanged_bounds(extra):
+def test_every_remote_extra_resolves_the_http_stack_with_floor_only_sibling_bounds(extra):
     active = {
         canonicalize_name(r.name): r.specifier
         for r in _requirements()
